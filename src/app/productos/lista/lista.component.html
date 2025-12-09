@@ -1,0 +1,21 @@
+<div *ngIf="cargando">Cargando productos...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<table *ngIf="!cargando && !error" border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Precio</th>
+      <th>Stock</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{ p.id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.precio }}</td>
+      <td>{{ p.stock }}</td>
+    </tr>
+  </tbody>
+</table>
